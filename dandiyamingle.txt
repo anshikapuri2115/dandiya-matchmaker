@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dandiya Matchmaker</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #fce4ec 0%, #ffebee 100%);
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4a5568;
+        }
+        .container {
+            max-width: 900px;
+            width: 95%;
+        }
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.4);
+            justify-content: center;
+            align-items: center;
+        }
+        .admin-table {
+            border-collapse: collapse;
+            width: 100%;
+            font-size: 0.9rem;
+        }
+        .admin-table th, .admin-table td {
+            border: 1px solid #e2e8f0;
+            padding: 8px;
+            text-align: left;
+        }
+        .admin-table th {
+            background-color: #f8fafc;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container bg-white p-8 md:p-12 rounded-3xl shadow-2xl space-y-8">
+
+        <header class="text-center">
+            <h1 class="text-3xl md:text-5xl font-bold text-pink-600 mb-2">Dandiya Night Matchmaker ✨</h1>
+            <p class="text-gray-600 text-lg">Find your perfect Dandiya partner!</p>
+        </header>
+
+        <section id="form-section">
+            <form id="match-form" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="name" class="block text-gray-700 font-medium mb-1">Your Name</label>
+                        <input type="text" id="name" required class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-pink-500 transition duration-300">
+                    </div>
+                    <div>
+                        <label for="branch" class="block text-gray-700 font-medium mb-1">Your Branch</label>
+                        <input type="text" id="branch" required class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-pink-500 transition duration-300">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="year" class="block text-gray-700 font-medium mb-1">Your Year</label>
+                        <select id="year" required class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-pink-500 transition duration-300">
+                            <option value="" disabled selected>Select Your Year</option>
+                            <option value="1">First Year</option>
+                            <option value="2">Second Year</option>
+                            <option value="3">Third Year</option>
+                            <option value="4">Fourth Year</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="partnerYear" class="block text-gray-700 font-medium mb-1">Partner's Year Preference</label>
+                        <select id="partnerYear" required class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-pink-500 transition duration-300">
+                            <option value="" disabled selected>Select Partner's Year</option>
+                            <option value="batchmate">Batchmate</option>
+                            <option value="senior">Senior</option>
+                            <option value="junior">Junior</option>
+                            <option value="any">Any Year</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="interests" class="block text-gray-700 font-medium mb-1">Your Hobbies/Interests (comma separated, e.g., reading, sports, movies)</label>
+                    <textarea id="interests" rows="3" required class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-pink-500 transition duration-300"></textarea>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label for="music" class="block text-gray-700 font-medium mb-1">Favorite Music Genre</label>
+                        <select id="music" required class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-pink-500 transition duration-300">
+                            <option value="" disabled selected>Select a genre</option>
+                            <option value="bollywood">Bollywood</option>
+                            <option value="garba">Garba</option>
+                            <option value="pop">Pop</option>
+                            <option value="rock">Rock</option>
+                            <option value="edm">EDM</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="danceStyle" class="block text-gray-700 font-medium mb-1">Dandiya Dance Style</label>
+                        <select id="danceStyle" required class="w-full px-4 py-2 border border-gray-300 rounded-xl focus:ring-2 focus:ring-pink-500 focus:border-pink-500 transition duration-300">
+                            <option value="" disabled selected>Select a style</option>
+                            <option value="traditional">Traditional</option>
+                            <option value="freestyle">Freestyle</option>
+                            <option value="both">Both</option>
+                            <option value="beginner">Beginner</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-pink-500 text-white font-bold py-3 px-6 rounded-xl hover:bg-pink-600 focus:outline-none focus:ring-4 focus:ring-pink-300 transition-all duration-300 shadow-lg transform hover:scale-105">
+                    Submit My Profile
+                </button>
+            </form>
+            <div id="loading" class="text-center mt-4 text-pink-500 font-bold hidden">
+                Saving your profile... ✨
+            </div>
+            <div id="thank-you-message" class="hidden text-center mt-8">
+                 <h2 class="text-2xl font-bold text-green-600">Profile Submitted Successfully!</h2>
+                 <p class="text-gray-600 mt-2">Your data is now in the system. Check with the Dandiya Night organizers for your match!</p>
+            </div>
+        </section>
+
+        <!-- Admin Section -->
+        <section id="admin-login-section" class="mt-8 text-center space-y-4">
+            <h2 class="text-2xl md:text-3xl font-bold text-gray-800">Admin Login</h2>
+            <input type="password" id="admin-password" placeholder="Enter Admin Password" class="w-full md:w-1/2 px-4 py-2 border border-gray-300 rounded-xl text-center focus:ring-2 focus:ring-pink-500 focus:border-pink-500 transition duration-300">
+            <button id="admin-login-button" class="w-full md:w-1/2 bg-gray-600 text-white font-bold py-3 px-6 rounded-xl hover:bg-gray-700 focus:outline-none focus:ring-4 focus:ring-gray-300 transition-all duration-300">
+                Log In
+            </button>
+        </section>
+
+        <section id="admin-view-section" class="hidden mt-8">
+            <h2 class="text-2xl md:text-3xl font-bold text-pink-600 text-center mb-4">Submitted Profiles</h2>
+            <div class="overflow-x-auto rounded-xl shadow-lg">
+                <table id="profiles-table" class="admin-table">
+                    <thead>
+                        <tr class="bg-pink-100 text-pink-600">
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Year</th>
+                            <th>Branch</th>
+                            <th>Partner Pref</th>
+                            <th>Interests</th>
+                            <th>Music</th>
+                            <th>Dance Style</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Profiles will be populated here by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- Custom Modal/Message Box -->
+        <div id="custom-modal" class="modal">
+            <div class="modal-content bg-white p-6 rounded-xl shadow-2xl text-center max-w-sm mx-auto space-y-4 transform scale-95 transition-all duration-300">
+                <h3 id="modal-title" class="text-xl font-bold text-gray-800"></h3>
+                <p id="modal-message" class="text-gray-600"></p>
+                <button onclick="closeModal()" class="w-full bg-pink-500 text-white font-bold py-2 rounded-xl hover:bg-pink-600 transition duration-300">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Firebase CDN -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, addDoc, updateDoc, onSnapshot, collection, query, where, getDocs, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { setLogLevel } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        setLogLevel('debug');
+
+        // Global variables provided by the environment
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
+        const firebaseConfig = JSON.parse(typeof __firebase_config !== 'undefined' ? __firebase_config : '{}');
+        const initialAuthToken = typeof __initial_auth_token !== 'undefined' ? __initial_auth_token : null;
+        
+        // Admin password
+        const ADMIN_PASSWORD = "dandiyapassword";
+
+        let db, auth, userId;
+
+        // Function to show a custom modal
+        function showModal(title, message) {
+            const modal = document.getElementById('custom-modal');
+            document.getElementById('modal-title').innerText = title;
+            document.getElementById('modal-message').innerText = message;
+            modal.style.display = 'flex';
+        }
+
+        // Function to close the custom modal
+        window.closeModal = function() {
+            const modal = document.getElementById('custom-modal');
+            modal.style.display = 'none';
+        };
+
+        // Initialize Firebase and Auth State Listener
+        const app = initializeApp(firebaseConfig);
+        db = getFirestore(app);
+        auth = getAuth(app);
+
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                userId = user.uid;
+            } else {
+                try {
+                    await signInAnonymously(auth);
+                } catch (error) {
+                    console.error("Error signing in anonymously:", error);
+                    showModal('Error', 'Failed to initialize the app. Please try again.');
+                }
+            }
+        });
+
+        // Event listener for form submission
+        document.getElementById('match-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!userId) {
+                showModal('Please Wait', 'Authenticating... Please try again in a moment.');
+                return;
+            }
+
+            const loading = document.getElementById('loading');
+            loading.classList.remove('hidden');
+
+            const name = document.getElementById('name').value.trim();
+            const branch = document.getElementById('branch').value.trim();
+            const year = document.getElementById('year').value;
+            const partnerYearPref = document.getElementById('partnerYear').value;
+            const interests = document.getElementById('interests').value.split(',').map(s => s.trim().toLowerCase()).filter(s => s !== '');
+            const music = document.getElementById('music').value;
+            const danceStyle = document.getElementById('danceStyle').value;
+
+            if (!name || !branch || !year || !partnerYearPref || interests.length === 0 || !music || !danceStyle) {
+                showModal('Error', 'Please fill out all fields.');
+                loading.classList.add('hidden');
+                return;
+            }
+
+            try {
+                const collectionPath = `/artifacts/${appId}/public/data/dandiya-profiles`;
+                const userDocRef = doc(db, collectionPath, userId);
+                
+                const profileData = {
+                    name,
+                    branch,
+                    year,
+                    partnerYearPref,
+                    interests,
+                    music,
+                    danceStyle,
+                    timestamp: new Date()
+                };
+
+                await setDoc(userDocRef, profileData);
+                document.getElementById('form-section').classList.add('hidden');
+                document.getElementById('thank-you-message').classList.remove('hidden');
+
+            } catch (error) {
+                console.error("Error saving profile:", error);
+                showModal('Error', 'An error occurred while saving your profile. Please try again.');
+            } finally {
+                loading.classList.add('hidden');
+            }
+        });
+
+        // Admin login logic
+        document.getElementById('admin-login-button').addEventListener('click', () => {
+            const password = document.getElementById('admin-password').value;
+            if (password === ADMIN_PASSWORD) {
+                showAdminView();
+            } else {
+                showModal('Access Denied', 'Incorrect password.');
+            }
+        });
+
+        // Function to show the admin view and populate the table
+        async function showAdminView() {
+            document.getElementById('admin-login-section').classList.add('hidden');
+            document.getElementById('form-section').classList.add('hidden');
+            document.getElementById('admin-view-section').classList.remove('hidden');
+            
+            const tableBody = document.querySelector('#profiles-table tbody');
+            tableBody.innerHTML = '';
+            
+            try {
+                const collectionPath = `/artifacts/${appId}/public/data/dandiya-profiles`;
+                const dandiyaProfilesRef = collection(db, collectionPath);
+                
+                const querySnapshot = await getDocs(dandiyaProfilesRef);
+                querySnapshot.forEach((doc) => {
+                    const profile = doc.data();
+                    const row = document.createElement('tr');
+                    
+                    row.innerHTML = `
+                        <td class="break-all">${doc.id}</td>
+                        <td>${profile.name}</td>
+                        <td>${profile.year}</td>
+                        <td>${profile.branch}</td>
+                        <td>${profile.partnerYearPref}</td>
+                        <td>${profile.interests.join(', ')}</td>
+                        <td>${profile.music}</td>
+                        <td>${profile.danceStyle}</td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            } catch (error) {
+                console.error("Error fetching profiles:", error);
+                showModal('Error', 'Failed to load profiles.');
+            }
+        }
+    </script>
+</body>
+</html>
